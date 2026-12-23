@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Aprenda História do Brasil e do mundo com um quiz divertido para todas as idades.">
+  <title>História em Jogo | Quiz</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #121d30;
+      --panel-2: #18263d;
+      --panel-3: #20314b;
+      --text: #f4f1e9;
+      --muted: #aab6c8;
+      --gold: #e8bd67;
+      --gold-dark: #c9973f;
+      --green: #50c58a;
+      --red: #ed7373;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(54,89,137,.25), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(192,144,65,.14), transparent 28%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, select { font: inherit; }
+    button:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .app { width: min(100%, 860px); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 1px solid rgba(232,189,103,.35); border-radius: 14px;
+      color: var(--gold); background: rgba(232,189,103,.10); font-size: 23px;
+    }
+    .brand-name { font-weight: 800; letter-spacing: .02em; }
+    .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .top-tag { color: var(--gold); border: 1px solid rgba(232,189,103,.25); background: rgba(232,189,103,.07); padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .rank-button {
+      min-height: 42px; border: 1px solid rgba(232,189,103,.28); border-radius: 12px;
+      padding: 0 14px; color: var(--gold); background: rgba(232,189,103,.07);
+      font-weight: 800; cursor: pointer;
+    }
+
+    .shell {
+      overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(24,38,61,.97), rgba(16,26,43,.98));
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: clamp(25px, 6vw, 54px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 15px 0 12px; font-size: clamp(35px, 7vw, 62px); line-height: 1.02; letter-spacing: -.045em; }
+    h1 span { color: var(--gold); }
+    .intro { max-width: 590px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+    .settings { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 30px; }
+    .field { display: grid; gap: 8px; }
+    .field label { color: #dce3ed; font-size: 13px; font-weight: 700; }
+    .name-field { grid-column: 1 / -1; }
+    select {
+      width: 100%; min-height: 48px; padding: 0 14px; color: var(--text);
+      border: 1px solid var(--line); border-radius: 12px; background: #101b2d;
+      cursor: pointer;
+    }
+    select option { background: #101b2d; }
+    .start-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 25px; }
+    .primary, .secondary {
+      min-height: 50px; border: 0; border-radius: 13px; padding: 0 22px;
+      font-weight: 800; cursor: pointer; transition: transform .18s, filter .18s, background .18s;
+    }
+    .primary { color: #1b2330; background: linear-gradient(135deg, #f2d18b, var(--gold-dark)); box-shadow: 0 9px 24px rgba(201,151,63,.19); }
+    .secondary { color: var(--text); border: 1px solid var(--line); background: var(--panel-2); }
+    .primary:hover, .secondary:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .start-note { color: var(--muted); font-size: 12px; }
+    .feature-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 34px; }
+    .feature { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+    .feature strong { display: block; color: var(--gold); font-size: 17px; }
+    .feature span { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+    .quiz-screen { padding: clamp(20px, 5vw, 38px); }
+    .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .quiz-pills { display: flex; align-items: center; gap: 8px; }
+    .category-pill, .counter-pill, .timer-pill, .streak-pill { padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .category-pill { color: var(--gold); background: rgba(232,189,103,.10); }
+    .counter-pill { color: #d9e2ef; background: rgba(255,255,255,.07); }
+    .timer-pill { min-width: 58px; color: #d9e2ef; border: 1px solid var(--line); background: rgba(255,255,255,.04); text-align: center; transition: color .2s, border-color .2s; }
+    .timer-pill.warning { color: var(--red); border-color: rgba(237,115,115,.55); }
+    .streak-pill { color: #1b2330; background: var(--gold); }
+    .progress-track { width: 100%; height: 7px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.08); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold-dark), #f2d18b); transition: width .3s ease; }
+    .question-meta { margin: 24px 0 8px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    h2 { margin: 0; font-size: clamp(23px, 4.5vw, 34px); line-height: 1.25; letter-spacing: -.025em; }
+    .question-hint { margin: 10px 0 22px; color: var(--muted); font-size: 13px; }
+    .answers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .answer {
+      min-height: 66px; display: flex; align-items: center; gap: 12px; text-align: left;
+      padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px;
+      color: var(--text); background: rgba(255,255,255,.035); cursor: pointer;
+      transition: border-color .18s, background .18s, transform .18s;
+    }
+    .answer:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(232,189,103,.6); background: rgba(232,189,103,.07); }
+    .answer:disabled { cursor: default; opacity: 1; }
+    .answer-letter { flex: 0 0 31px; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; color: var(--gold); background: rgba(232,189,103,.11); font-size: 12px; font-weight: 900; }
+    .answer.correct { border-color: rgba(80,197,138,.7); background: rgba(80,197,138,.11); }
+    .answer.correct .answer-letter { color: #08291a; background: var(--green); }
+    .answer.wrong { border-color: rgba(237,115,115,.7); background: rgba(237,115,115,.10); }
+    .answer.wrong .answer-letter { color: #351313; background: var(--red); }
+    .answer-text { font-size: 14px; font-weight: 650; line-height: 1.4; }
+    .feedback { display: none; margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.045); }
+    .feedback.show { display: block; animation: rise .22s ease; }
+    .feedback-title { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 850; }
+    .feedback-title.good { color: var(--green); }
+    .feedback-title.bad { color: var(--red); }
+    .feedback p { margin: 0; color: #d2dae5; font-size: 14px; line-height: 1.65; }
+    .quiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+    .score-live { color: var(--muted); font-size: 13px; }
+    .score-live strong { color: var(--gold); }
+
+    .result { padding: clamp(25px, 6vw, 52px); text-align: center; }
+    .result-icon { width: 76px; height: 76px; display: grid; place-items: center; margin: 0 auto 17px; border: 1px solid rgba(232,189,103,.3); border-radius: 24px; color: var(--gold); background: rgba(232,189,103,.10); font-size: 34px; }
+    .result h2 { font-size: clamp(30px, 6vw, 44px); }
+    .result-sub { max-width: 520px; margin: 10px auto 0; color: var(--muted); line-height: 1.6; }
+    .score-number { margin: 26px 0 5px; color: var(--gold); font-size: clamp(54px, 11vw, 78px); line-height: 1; font-weight: 900; letter-spacing: -.06em; }
+    .score-label { color: var(--muted); font-size: 13px; }
+    .result-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 27px 0; }
+    .stat { padding: 15px 8px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .stat strong { display: block; font-size: 21px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .ranking { margin-top: 22px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); text-align: left; }
+    .ranking-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .ranking-head strong { color: var(--gold); }
+    .ranking-status { color: var(--muted); font-size: 12px; }
+    .ranking-list { display: grid; gap: 7px; }
+    .rank-row { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,.035); }
+    .rank-row.current { border: 1px solid rgba(232,189,103,.38); background: rgba(232,189,103,.08); }
+    .rank-position { color: var(--gold); font-weight: 900; }
+    .rank-name { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank-score { color: #dce3ed; font-size: 13px; font-weight: 850; }
+    .rank-empty { color: var(--muted); text-align: center; padding: 12px; font-size: 13px; }
+    .hidden { display: none !important; }
+    .footer { padding: 16px 8px 0; color: #8492a7; text-align: center; font-size: 11px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 620px) {
+      body { padding: 15px 11px; }
+      .top-tag { display: none; }
+      .settings, .answers { grid-template-columns: 1fr; }
+      .feature-row { gap: 7px; }
+      .feature { padding: 11px 9px; }
+      .feature strong { font-size: 15px; }
+      .feature span { font-size: 10px; }
+      .answer { min-height: 58px; }
+      .quiz-actions { align-items: stretch; flex-direction: column; }
+      .quiz-actions .primary { width: 100%; }
+      .category-pill { display: none; }
+      .quiz-pills { gap: 5px; }
+      .counter-pill, .timer-pill, .streak-pill { padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⌛</div>
+        <div>
+          <div class="brand-name">HISTÓRIA EM JOGO</div>
+          <div class="brand-sub">Conhecimento que atravessa o tempo</div>
+        </div>
+      </div>
+      <div class="top-tag">QUIZ EDUCATIVO · TODAS AS IDADES</div>
+      <button class="rank-button" id="rankingButton" type="button" aria-label="Abrir ranking geral">🏆 Ranking</button>
+    </header>
+
+    <section class="shell" id="homeScreen">
+      <div class="hero">
+        <div class="eyebrow">✦ Aprender pode ser uma aventura</div>
+        <h1>O passado tem<br><span>muitas histórias.</span></h1>
+        <p class="intro">Viaje por diferentes épocas, conheça civilizações, descubra fatos sobre o Brasil e teste seus conhecimentos. Responda, aprenda com as explicações e tente melhorar sua pontuação!</p>
+
+        <div class="settings">
+          <div class="field name-field">
+            <label for="playerName">Seu nome para o ranking</label>
+            <select id="playerName" style="display:none"></select>
+            <input id="playerNameInput" type="text" maxlength="24" autocomplete="nickname" placeholder="Ex.: Ana" style="width:100%;min-height:48px;padding:0 14px;color:var(--text);border:1px solid var(--line);border-radius:12px;background:#101b2d;font:inherit">
+          </div>
+          <div class="field">
+            <label for="categorySelect">Tema do quiz</label>
+            <select id="categorySelect">
+              <option value="mix">Brasil e mundo</option>
+              <option value="brasil">História do Brasil</option>
+              <option value="mundo">História do mundo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="levelSelect">Nível de dificuldade</label>
+            <select id="levelSelect">
+              <option value="todos">Todos os níveis</option>
+              <option value="facil">Fácil</option>
+              <option value="medio">Intermediário</option>
+              <option value="dificil">Desafio</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="amountSelect">Quantidade de perguntas</label>
+            <select id="amountSelect">
+              <option value="5">Até 5 perguntas</option>
+              <option value="10" selected>10 perguntas</option>
+              <option value="20">20 perguntas</option>
+              <option value="36">36 perguntas</option>
+              <option value="525">Todas disponíveis</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="orderSelect">Ordem das perguntas</label>
+            <select id="orderSelect">
+              <option value="aleatoria">Aleatória</option>
+              <option value="normal">Na ordem do conteúdo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <button class="primary" id="startButton" type="button">Começar o quiz&nbsp; →</button>
+          <span class="start-note">Sem cadastro · Gratuito · Aprenda no seu ritmo</span>
+        </div>
+
+        <div class="feature-row" aria-label="Recursos do quiz">
+          <div class="feature"><strong id="questionCountFeature">525</strong><span>perguntas educativas</span></div>
+          <div class="feature"><strong>3 níveis</strong><span>do fácil ao desafio</span></div>
+          <div class="feature"><strong>Na hora</strong><span>explicação das respostas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell quiz-screen hidden" id="quizScreen" aria-live="polite">
+      <div class="quiz-head">
+        <span class="category-pill" id="categoryPill">HISTÓRIA</span>
+        <div class="quiz-pills">
+          <span class="streak-pill" id="streakPill">🔥 0</span>
+          <span class="counter-pill" id="counterPill">Pergunta 1 de 10</span>
+          <span class="timer-pill" id="timerPill" aria-label="Tempo restante">20s</span>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="question-meta" id="questionMeta">NÍVEL FÁCIL</div>
+      <h2 id="questionText">Pergunta aparecerá aqui.</h2>
+      <p class="question-hint">Escolha uma resposta para descobrir a explicação.</p>
+      <div class="answers" id="answersContainer"></div>
+      <div class="feedback" id="feedbackBox" role="status" aria-live="polite">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <p id="feedbackText"></p>
+      </div>
+      <div class="quiz-actions">
+        <span class="score-live">Acertos: <strong id="liveScore">0</strong></span>
+        <button class="primary" id="nextButton" type="button" disabled>Próxima pergunta&nbsp; →</button>
+      </div>
+    </section>
+
+    <section class="shell result hidden" id="resultScreen" aria-live="polite">
+      <div class="result-icon" aria-hidden="true">🏆</div>
+      <div class="eyebrow">Fim da jornada</div>
+      <h2 id="resultTitle">Muito bem!</h2>
+      <p class="result-sub" id="resultMessage">Sua jornada pela História chegou ao fim.</p>
+      <div class="score-number" id="finalScore">0%</div>
+      <div class="score-label">de aproveitamento</div>
+      <div class="result-stats">
+        <div class="stat"><strong id="correctCount">0</strong><span>Acertos</span></div>
+        <div class="stat"><strong id="wrongCount">0</strong><span>Erros</span></div>
+        <div class="stat"><strong id="totalCount">0</strong><span>Perguntas</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="primary" id="againButton" type="button">Jogar novamente&nbsp; ↻</button>
+        <button class="secondary" id="homeButton" type="button">Voltar ao início</button>
+      </div>
+      <div class="ranking" id="rankingPanel">
+        <div class="ranking-head">
+          <strong>🏆 Ranking geral</strong>
+          <span class="ranking-status" id="rankingStatus">Carregando...</span>
+        </div>
+        <div class="ranking-list" id="rankingList"></div>
+      </div>
+    </section>
+
+    <footer class="footer">História em Jogo · Um pequeno passo para conhecer o passado.</footer>
+  </main>
+
+  <script>
+    // Banco de perguntas. Cada questão inclui uma explicação para ensinar depois da resposta.
+    const questions = [
+      // FÁCIL — BRASIL
+      {
+        category: "brasil", level: "facil",
+        question: "Em que ano foi proclamada a Independência do Brasil?",
+        answers: ["1500", "1822", "1889", "1922"], correct: 1,
+        explanation: "A Independência do Brasil foi proclamada em 7 de setembro de 1822, rompendo os laços políticos com Portugal."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual cidade foi a primeira capital do Brasil?",
+        answers: ["Rio de Janeiro", "Brasília", "Salvador", "São Paulo"], correct: 2,
+        explanation: "Salvador foi fundada em 1549 e tornou-se a primeira capital do Brasil colonial. O Rio de Janeiro assumiu essa função em 1763."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual documento, assinado em 1888, aboliu legalmente a escravidão no Brasil?",
+        answers: ["Constituição de 1824", "Lei Áurea", "Lei do Ventre Livre", "Lei de Terras"], correct: 1,
+        explanation: "A Lei Áurea foi assinada em 13 de maio de 1888 e declarou extinta a escravidão legal no Brasil. A luta da população negra foi fundamental nesse processo."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual cidade foi inaugurada como capital do Brasil em 1960?",
+        answers: ["Brasília", "Belo Horizonte", "Salvador", "Curitiba"], correct: 0,
+        explanation: "Brasília foi inaugurada em 21 de abril de 1960, durante o governo de Juscelino Kubitschek."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Antes da chegada dos portugueses, quem já habitava o território que hoje chamamos Brasil?",
+        answers: ["Somente navegadores europeus", "Diversos povos indígenas", "Apenas povos africanos", "Nenhum povo"], correct: 1,
+        explanation: "Diversos povos indígenas já viviam neste território havia milhares de anos, com línguas, culturas e formas de organização próprias."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual país colonizou o Brasil a partir do século XVI?",
+        answers: ["Espanha", "França", "Portugal", "Inglaterra"], correct: 2,
+        explanation: "Portugal iniciou a colonização que deu origem ao Brasil colonial no século XVI. A presença portuguesa começou em 1500."
+      },
+
+      // FÁCIL — MUNDO
+      {
+        category: "mundo", level: "facil",
+        question: "Qual civilização antiga construiu as famosas pirâmides de Gizé?",
+        answers: ["Egípcia", "Romana", "Grega", "Viking"], correct: 0,
+        explanation: "As pirâmides de Gizé foram construídas no Egito Antigo, como monumentos ligados aos faraós."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Em qual continente fica o Egito?",
+        answers: ["Europa", "Ásia", "África", "América"], correct: 2,
+        explanation: "O Egito fica no nordeste da África. Uma pequena parte de seu território, a Península do Sinai, fica na Ásia."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual povo antigo construiu o Coliseu, em Roma?",
+        answers: ["Maias", "Romanos", "Persas", "Fenícios"], correct: 1,
+        explanation: "O Coliseu foi construído durante o Império Romano e era usado para grandes espetáculos públicos."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual era o principal material usado nas tabuletas da escrita cuneiforme?",
+        answers: ["Vidro", "Argila", "Plástico", "Papel moderno"], correct: 1,
+        explanation: "Na antiga Mesopotâmia, muitos registros cuneiformes eram feitos pressionando sinais em tabuletas de argila úmida."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Como eram chamados os governantes do Egito Antigo?",
+        answers: ["Césares", "Faraós", "Czares", "Sultões"], correct: 1,
+        explanation: "Os governantes do Egito Antigo eram conhecidos como faraós e reuniam grande autoridade política e religiosa."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual cidade antiga é conhecida pelo desenvolvimento de uma forma de democracia?",
+        answers: ["Atenas", "Cartago", "Esparta", "Babilônia"], correct: 0,
+        explanation: "Atenas, na Grécia Antiga, desenvolveu uma forma de democracia direta. A participação, porém, era restrita a uma parte da população."
+      },
+
+      // INTERMEDIÁRIO — BRASIL
+      {
+        category: "brasil", level: "medio",
+        question: "Em que ano a família real portuguesa chegou ao Brasil, fugindo das tropas napoleônicas?",
+        answers: ["1789", "1808", "1822", "1889"], correct: 1,
+        explanation: "A corte portuguesa chegou ao Brasil em 1808. A mudança transformou a administração e a vida econômica da colônia."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Qual movimento ocorrido em Minas Gerais, no século XVIII, defendia o fim do domínio colonial português?",
+        answers: ["Revolta da Vacina", "Guerra de Canudos", "Inconfidência Mineira", "Revolução Farroupilha"], correct: 2,
+        explanation: "A Inconfidência Mineira foi uma conspiração de 1789 contra o domínio português. Entre seus participantes estava Tiradentes."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Quem proclamou a República no Brasil, em 15 de novembro de 1889?",
+        answers: ["Dom Pedro II", "Marechal Deodoro da Fonseca", "Getúlio Vargas", "Juscelino Kubitschek"], correct: 1,
+        explanation: "O marechal Deodoro da Fonseca liderou o movimento que proclamou a República em 15 de novembro de 1889, encerrando a monarquia."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Qual tratado de 1494 dividiu áreas de exploração entre Portugal e Espanha?",
+        answers: ["Tratado de Versalhes", "Tratado de Tordesilhas", "Tratado de Madri", "Tratado de Utrecht"], correct: 1,
+        explanation: "O Tratado de Tordesilhas foi assinado em 1494. Ele estabeleceu uma linha imaginária para dividir áreas de conquista entre Portugal e Espanha."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Quem foi o primeiro imperador do Brasil?",
+        answers: ["Dom Pedro I", "Dom Pedro II", "Dom João VI", "Deodoro da Fonseca"], correct: 0,
+        explanation: "Dom Pedro I foi o primeiro imperador do Brasil, governando de 1822 até sua abdicação, em 1831."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "A cidade de Belém, no Pará, foi fundada em qual ano?",
+        answers: ["1500", "1616", "1750", "1822"], correct: 1,
+        explanation: "Belém foi fundada em 12 de janeiro de 1616, com a construção do Forte do Presépio, no contexto da ocupação portuguesa da região amazônica."
+      },
+
+      // INTERMEDIÁRIO — MUNDO
+      {
+        category: "mundo", level: "medio",
+        question: "Em qual país começou a Revolução Industrial, no século XVIII?",
+        answers: ["França", "Grã-Bretanha", "Itália", "Rússia"], correct: 1,
+        explanation: "A Revolução Industrial começou na Grã-Bretanha, na segunda metade do século XVIII, com mudanças na produção, nas máquinas e no trabalho."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual invenção associada a Johannes Gutenberg ajudou a produzir livros em maior quantidade na Europa?",
+        answers: ["A bússola", "A prensa de tipos móveis", "O telescópio", "A máquina a vapor"], correct: 1,
+        explanation: "A prensa de tipos móveis aperfeiçoada por Gutenberg, no século XV, facilitou a produção de livros em maior quantidade na Europa."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual revolução começou na França em 1789?",
+        answers: ["Revolução Francesa", "Revolução Russa", "Revolução Gloriosa", "Revolução Industrial"], correct: 0,
+        explanation: "A Revolução Francesa começou em 1789 e transformou profundamente a sociedade e as instituições políticas da França."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Entre quais dois rios ficava grande parte da antiga Mesopotâmia?",
+        answers: ["Nilo e Congo", "Tigre e Eufrates", "Amazonas e Orinoco", "Danúbio e Reno"], correct: 1,
+        explanation: "A Mesopotâmia se desenvolveu entre os rios Tigre e Eufrates, em uma região que corresponde principalmente ao atual Iraque e áreas vizinhas."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual povo antigo construiu a cidade de Machu Picchu?",
+        answers: ["Incas", "Romanos", "Egípcios", "Fenícios"], correct: 0,
+        explanation: "Machu Picchu foi construída pelos incas, nos Andes, em território que hoje pertence ao Peru."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual acontecimento é tradicionalmente associado ao início da Primeira Guerra Mundial, em 1914?",
+        answers: ["A queda do Muro de Berlim", "O assassinato do arquiduque Francisco Ferdinando", "A Revolução Francesa", "A chegada do homem à Lua"], correct: 1,
+        explanation: "O assassinato do arquiduque Francisco Ferdinando, em Sarajevo, foi o estopim da crise que levou à Primeira Guerra Mundial. As causas do conflito eram mais amplas."
+      },
+
+      // DESAFIO — BRASIL
+      {
+        category: "brasil", level: "dificil",
+        question: "Em qual cidade foi realizada a primeira reunião da Assembleia Constituinte brasileira, em 1823?",
+        answers: ["Salvador", "Rio de Janeiro", "Recife", "São Luís"], correct: 1,
+        explanation: "A Assembleia Geral Constituinte e Legislativa do Império reuniu-se no Rio de Janeiro em 1823. Foi dissolvida por Dom Pedro I no mesmo ano."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual revolta regencial ocorreu no Pará entre 1835 e 1840?",
+        answers: ["Sabinada", "Balaiada", "Cabanagem", "Praieira"], correct: 2,
+        explanation: "A Cabanagem foi uma grande revolta popular ocorrida na província do Grão-Pará, entre 1835 e 1840, com forte participação de pessoas pobres, indígenas, mestiças e negras."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual foi o principal produto econômico da região amazônica durante o auge do ciclo da borracha, no final do século XIX e início do XX?",
+        answers: ["Café", "Borracha", "Ouro", "Algodão"], correct: 1,
+        explanation: "A extração do látex das seringueiras alimentou o ciclo da borracha, que transformou a economia de cidades como Belém e Manaus."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual lei de 1850 estabeleceu regras para a aquisição de terras no Brasil, dificultando o acesso por simples ocupação?",
+        answers: ["Lei de Terras", "Lei Áurea", "Lei do Ventre Livre", "Lei Eusébio de Queirós"], correct: 0,
+        explanation: "A Lei de Terras, de 1850, estabeleceu a compra como principal forma de aquisição de terras públicas, com consequências importantes para a estrutura fundiária brasileira."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual movimento artístico e cultural de 1922 ficou marcado pela Semana de Arte Moderna, em São Paulo?",
+        answers: ["Barroco", "Modernismo", "Arcadismo", "Romantismo"], correct: 1,
+        explanation: "A Semana de Arte Moderna de 1922 tornou-se um marco do Modernismo brasileiro, que buscava renovar as artes e a literatura."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual constituição brasileira foi promulgada após o fim do Estado Novo, em 1946?",
+        answers: ["Constituição de 1824", "Constituição de 1937", "Constituição de 1946", "Constituição de 1967"], correct: 2,
+        explanation: "A Constituição de 1946 foi promulgada após a queda do Estado Novo e restabeleceu instituições democráticas no país."
+      },
+
+      // DESAFIO — MUNDO
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual cidade foi o centro político do Império Bizantino?",
+        answers: ["Atenas", "Constantinopla", "Alexandria", "Jerusalém"], correct: 1,
+        explanation: "Constantinopla, atual Istambul, foi a capital do Império Bizantino e um importante centro comercial e cultural."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual documento inglês de 1215 limitou certos poderes do rei João?",
+        answers: ["Declaração de Independência", "Magna Carta", "Código de Hamurábi", "Tratado de Tordesilhas"], correct: 1,
+        explanation: "A Magna Carta foi aceita pelo rei João da Inglaterra em 1215 e tornou-se uma referência histórica na limitação do poder real."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual dinastia governava a China quando a Cidade Proibida foi construída, no início do século XV?",
+        answers: ["Dinastia Ming", "Dinastia Qing", "Dinastia Han", "Dinastia Tang"], correct: 0,
+        explanation: "A construção da Cidade Proibida começou em 1406, durante a dinastia Ming, e o complexo foi concluído em 1420."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual conferência de 1884–1885 ficou associada à definição de regras europeias para a ocupação colonial da África?",
+        answers: ["Conferência de Yalta", "Conferência de Berlim", "Congresso de Viena", "Conferência de Bandung"], correct: 1,
+        explanation: "A Conferência de Berlim (1884–1885) reuniu potências europeias para discutir regras de ocupação e reivindicação de territórios africanos, sem participação dos povos africanos."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Em que ano terminou a Segunda Guerra Mundial?",
+        answers: ["1918", "1939", "1945", "1955"], correct: 2,
+        explanation: "A Segunda Guerra Mundial terminou em 1945. A rendição alemã ocorreu em maio, e a rendição japonesa foi formalizada em setembro."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual antiga rota comercial ligava a China a regiões da Ásia Central e do Mediterrâneo?",
+        answers: ["Rota do Âmbar", "Rota da Seda", "Caminho Real Inca", "Rota do Cabo"], correct: 1,
+        explanation: "A Rota da Seda era uma rede de caminhos terrestres e marítimos que conectava a China a várias regiões da Ásia, do Oriente Médio e do Mediterrâneo."
+      },
+
+      // NOVAS PERGUNTAS — BRASIL
+      {
+        category: "brasil", level: "facil",
+        question: "Qual é o maior rio em volume de água do Brasil?",
+        answers: ["Rio São Francisco", "Rio Amazonas", "Rio Paraná", "Rio Tocantins"], correct: 1,
+        explanation: "O rio Amazonas possui a maior vazão do mundo e atravessa a região norte do Brasil."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual é o nome da floresta que cobre grande parte da região amazônica?",
+        answers: ["Floresta Atlântica", "Cerrado", "Amazônia", "Caatinga"], correct: 2,
+        explanation: "A Amazônia é a maior floresta tropical do mundo e abriga grande diversidade de plantas e animais."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual símbolo nacional representa o Brasil em forma de losango amarelo sobre fundo verde?",
+        answers: ["Bandeira", "Armas nacionais", "Selo nacional", "Hino nacional"], correct: 0,
+        explanation: "A bandeira do Brasil tem um losango amarelo sobre fundo verde, além de um círculo azul com estrelas."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Em qual região brasileira fica o estado do Amazonas?",
+        answers: ["Sul", "Nordeste", "Norte", "Sudeste"], correct: 2,
+        explanation: "O Amazonas fica na Região Norte do Brasil."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual animal aparece no brasão da bandeira imperial do Brasil?",
+        answers: ["Leão", "Tucano", "Coruja", "Não existe animal"], correct: 3,
+        explanation: "O centro da bandeira imperial tinha o brasão do Império, com uma esfera armilar e o Cruzeiro do Sul, mas não um animal."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Quem liderou a expedição que deu início à colonização efetiva do Brasil em 1530?",
+        answers: ["Martim Afonso de Sousa", "Pedro Álvares Cabral", "Aleixo Garcia", "Fernão Dias"], correct: 0,
+        explanation: "Martim Afonso de Sousa liderou uma expedição que fundou o povoado de São Vicente e iniciou atividades de ocupação e colonização."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "O que foi o Quilombo dos Palmares?",
+        answers: ["Uma vila comercial portuguesa", "Uma comunidade de pessoas escravizadas fugitivas", "Uma aldeia indígena aliada", "Uma fortaleza holandesa"], correct: 1,
+        explanation: "Palmares foi uma importante comunidade formada por pessoas escravizadas fugitivas, com forte resistência ao domínio colonial."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Qual rei português transferiu a corte para o Rio de Janeiro?",
+        answers: ["Dom João VI", "Dom Pedro I", "Dom João V", "Dom Sebastião"], correct: 0,
+        explanation: "Dom João VI chegou ao Rio de Janeiro em 1808, fugindo da invasão napoleônica em Portugal."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "A Guerra do Paraguai terminou em que ano?",
+        answers: ["1865", "1870", "1889", "1900"], correct: 1,
+        explanation: "A Guerra do Paraguai durou de 1864 a 1870 e terminou com a derrota do país vizinho."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Qual conflito popular ocorreu em Canudos, na Bahia, entre 1896 e 1897?",
+        answers: ["Guerra de Canudos", "Revolta da Armada", "Revolução Federalista", "Contestado"], correct: 0,
+        explanation: "A Guerra de Canudos foi uma campanha militar contra uma comunidade liderada por Antônio Conselheiro."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual revolta ocorrida em Pernambuco ficou conhecida como Revolução Praieira?",
+        answers: ["Conflito de 1848", "Conflito de 1789", "Conflito de 1817", "Conflito de 1930"], correct: 0,
+        explanation: "A Revolução Praieira ocorreu em Pernambuco em 1848 e reuniu setores liberais insatisfeitos com o governo imperial."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Em que ano entrou em vigor a Lei do Ventre Livre?",
+        answers: ["1871", "1888", "1850", "1835"], correct: 0,
+        explanation: "A Lei do Ventre Livre foi aprovada em 1871 e determinou que seriam livres os filhos de mulheres escravizadas nascidos a partir de então."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual movimento econômico e político ocorreu no período conhecido como República Velha?",
+        answers: ["Política do café com leite", "Plano Salte", "Plano Real", "Marcha da Família"], correct: 0,
+        explanation: "Na República Velha, a política do café com leite alternava políticos de São Paulo e Minas Gerais no poder."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual foi o principal objetivo da Revolução Constitucionalista de 1932?",
+        answers: ["Restaurar a monarquia", "Promulgar uma nova constituição", "Instalar o Estado Novo", "Abdicar de Getúlio Vargas"], correct: 1,
+        explanation: "Os revoltosos paulistas exigiam uma nova constituição e o fim do governo provisório de Getúlio Vargas."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual plano econômico ajudou a controlar a hiperinflação brasileira em 1994?",
+        answers: ["Plano Cruzado", "Plano Collor", "Plano Real", "Plano Verão"], correct: 2,
+        explanation: "O Plano Real, lançado em 1994, introduziu o real e adotou medidas de estabilização econômica."
+      },
+
+      // NOVAS PERGUNTAS — MUNDO
+      {
+        category: "mundo", level: "facil",
+        question: "Em qual país fica a cidade de Paris?",
+        answers: ["Itália", "Espanha", "França", "Portugal"], correct: 2,
+        explanation: "Paris é a capital da França."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual civilização criou o sistema de escrita hieroglífica?",
+        answers: ["Egípcia", "Romana", "Nórdica", "Asteca"], correct: 0,
+        explanation: "Os egípcios desenvolveram os hieróglifos como um dos principais sistemas de escrita do Egito Antigo."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Em que continente fica a Austrália?",
+        answers: ["África", "Oceania", "Ásia", "América"], correct: 1,
+        explanation: "A Austrália fica na Oceania."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual oceano fica entre África e América?",
+        answers: ["Pacífico", "Atlântico", "Índico", "Ártico"], correct: 1,
+        explanation: "O oceano Atlântico separa a África da América."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Quem pintou a Mona Lisa?",
+        answers: ["Michelangelo", "Leonardo da Vinci", "Rafael", "Vincent van Gogh"], correct: 1,
+        explanation: "A Mona Lisa é uma obra renascentista pintada por Leonardo da Vinci."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual imperador francês foi derrotado na batalha de Waterloo?",
+        answers: ["Napoleão Bonaparte", "Luís XIV", "Carlos Magno", "Napoleão III"], correct: 0,
+        explanation: "Napoleão Bonaparte foi derrotado em Waterloo, em 1815."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "O que foi o Feudalismo?",
+        answers: ["Um sistema político medieval", "Uma religião antiga", "Uma forma de escrita", "Uma expedição comercial"], correct: 0,
+        explanation: "O feudalismo foi um sistema político, econômico e social predominante na Europa medieval."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual civilização criou o Código de Hamurábi?",
+        answers: ["Babilônica", "Egípcia", "Romana", "Chinesa"], correct: 0,
+        explanation: "O Código de Hamurábi foi criado na Babilônia e é um dos conjuntos de leis escritos mais antigos conhecidos."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual evento marcou o início da Idade Moderna?",
+        answers: ["Queda de Constantinopla", "Descobrimento da América", "Cruzadas", "Revolução Francesa"], correct: 1,
+        explanation: "A chegada europeia à América em 1492 é tradicionalmente usada como marco para o início da Idade Moderna."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual movimento intelectual valorizou a razão e criticou privilégios tradicionais no século XVIII?",
+        answers: ["Iluminismo", "Humanismo medieval", "Barroco", "Romantismo"], correct: 0,
+        explanation: "O Iluminismo defendeu a razão, a liberdade e a crítica às formas tradicionais de poder."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual pacto militar foi criado em 1949 liderado pelos Estados Unidos?",
+        answers: ["OTAN", "Pacto de Varsóvia", "Império Inca", "Liga das Nações"], correct: 0,
+        explanation: "A OTAN foi criada em 1949 como uma aliança militar liderada pelos Estados Unidos e países europeus."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual foi a principal causa da queda do Império Romano do Ocidente em 476?",
+        answers: ["Combinação de conflitos internos e invasões", "Uma peste única", "Uma guerra mundial", "A descoberta da América"], correct: 0,
+        explanation: "A queda ocorreu por uma combinação de crises políticas, militares, econômicas e invasões de povos germânicos."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual imperador romano teria iniciado a perseguição organizada aos cristãos em Roma?",
+        answers: ["Nero", "Augusto", "César", "Trajano"], correct: 0,
+        explanation: "Nero é associado à perseguição aos cristãos após o Grande Incêndio de Roma em 64 d.C."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual foi o nome da organização criada após a Primeira Guerra Mundial para manter a paz?",
+        answers: ["Liga das Nações", "ONU", "OTAN", "Mercosul"], correct: 0,
+        explanation: "A Liga das Nações foi criada em 1920, mas teve dificuldade em impedir novos conflitos."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual cidade africana foi um importante centro comercial do Mali medieval?",
+        answers: ["Timbuktu", "Cartago", "Alexandria", "Mombasa"], correct: 0,
+        explanation: "Timbuktu tornou-se famosa no Império Mali como centro de comércio e aprendizagem islâmica."
+      },
+
+      // PEGADINHAS EDUCATIVAS
+      {
+        category: "brasil", level: "facil",
+        question: "Qual destes fatos NÃO aconteceu no Brasil?",
+        answers: ["A Proclamação da Independência", "A transferência da corte para o Rio de Janeiro", "A Revolução Francesa", "A inauguração de Brasília"], correct: 2,
+        explanation: "A Revolução Francesa aconteceu na França em 1789. Os outros fatos estão ligados à história do Brasil."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Salvador foi a primeira capital do Brasil. Qual alternativa mostra uma afirmação correta?",
+        answers: ["Brasília foi fundada antes de Salvador", "Salvador nunca foi capital", "O Rio de Janeiro foi a segunda sede da capital", "Porto Alegre foi a primeira capital"], correct: 2,
+        explanation: "Salvador foi a primeira capital. O Rio de Janeiro assumiu esse papel em 1763."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Qual alternativa não está relacionada à escravidão no Brasil?",
+        answers: ["Lei do Ventre Livre", "Lei Áurea", "Lei de Terras", "Quilombo dos Palmares"], correct: 2,
+        explanation: "A Lei de Terras regulamentou o acesso à propriedade rural, enquanto os outros itens têm relação direta com escravidão e resistência."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "Dom Pedro I não ficou no trono brasileiro até morrer. Qual afirmação está correta?",
+        answers: ["Ele abdicou em 1831", "Ele proclamou a República", "Ele assinou a Lei Áurea", "Ele foi o último imperador"], correct: 0,
+        explanation: "Dom Pedro I abdicou em favor de seu filho em 1831 e retornou a Portugal."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual destes eventos ocorreu primeiro?",
+        answers: ["Proclamação da República", "Lei Áurea", "Lei do Ventre Livre", "Independência do Brasil"], correct: 3,
+        explanation: "A Independência ocorreu em 1822, antes da Lei do Ventre Livre (1871), da Lei Áurea (1888) e da República (1889)."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual afirmação sobre a Cabanagem é uma pegadinha incorreta?",
+        answers: ["Foi uma revolta no Pará", "Ocorreu no período regencial", "Foi uma guerra de independência contra Portugal", "Teve participação popular"], correct: 2,
+        explanation: "A Cabanagem foi uma revolta popular no período regencial do Brasil, não uma guerra de independência contra Portugal."
+      },
+      {
+        category: "brasil", level: "facil",
+        question: "Qual destas respostas é realmente o nome de um estado brasileiro?",
+        answers: ["Pernambuco", "Península Ibérica", "Megalópolis", "Babilônia"], correct: 0,
+        explanation: "Pernambuco é um estado brasileiro. Os outros são nomes ou conceitos geográficos históricos, não estados do Brasil."
+      },
+      {
+        category: "brasil", level: "medio",
+        question: "A família real chegou ao Brasil em 1808. Qual afirmação é falsa?",
+        answers: ["Dom João VI veio para o Rio de Janeiro", "A corte fugia das tropas napoleônicas", "A Independência ocorreu no mesmo ano", "A medida mudou a vida política da colônia"], correct: 2,
+        explanation: "A corte chegou em 1808, mas a Independência foi proclamada em 1822."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual destes pares está correto?",
+        answers: ["1937 — Estado Novo", "1937 — República Velha", "1937 — Constituição de 1824", "1937 — Lei Áurea"], correct: 0,
+        explanation: "Em 1937, Getúlio Vargas iniciou o Estado Novo."
+      },
+      {
+        category: "brasil", level: "dificil",
+        question: "Qual alternativa confunde pessoas importantes da história brasileira?",
+        answers: ["Zumbi era líder de resistência quilombola", "Tiradentes participou da Inconfidência Mineira", "Antônio Conselheiro liderou Canudos", "Deodoro assinou a Lei Áurea"], correct: 3,
+        explanation: "A Lei Áurea foi assinada pela Princesa Isabel em 1888. Deodoro proclamou a República."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual destas civilizações não construiu pirâmides famosas no Egito antigo?",
+        answers: ["Egípcia", "Romana", "Nenhuma das outras", "Grega"], correct: 1,
+        explanation: "As pirâmides egípcias foram construídas pela civilização egípcia. Roma não foi uma civilização construtora dessas pirâmides."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual afirmativa contém uma troca histórica?",
+        answers: ["Atenas fica na Grécia", "Roma fica na Itália", "Constantinopla fica no Egito", "Paris fica na França"], correct: 2,
+        explanation: "Constantinopla ficava no território correspondente à atual Istambul, na Turquia."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual fato NÃO marca o início da Idade Média?",
+        answers: ["Queda do Império Romano do Ocidente", "Ascensão dos reinos germânicos", "Fim da Segunda Guerra Mundial", "Crise do poder imperial em Roma"], correct: 2,
+        explanation: "A Segunda Guerra terminou em 1945, durante a Idade Contemporânea, não na origem da Idade Média."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual alternativa apresenta os acontecimentos na ordem correta?",
+        answers: ["Revolução Francesa, queda de Roma, feudalismo", "Queda de Roma, feudalismo, Revolução Francesa", "Revolução Francesa, feudalismo, queda de Roma", "Feudalismo, Revolução Francesa, queda de Roma"], correct: 1,
+        explanation: "Roma Ocidental caiu em 476, o feudalismo desenvolveu-se na Idade Média e a Revolução Francesa ocorreu em 1789."
+      },
+      {
+        category: "mundo", level: "medio",
+        question: "Qual alternativa é uma pegadinha geográfica correta?",
+        answers: ["O Egito fica na Europa", "A Mesopotâmia ficava entre Tigre e Eufrates", "Machu Picchu fica no Egito", "Roma fica na África"], correct: 1,
+        explanation: "A Mesopotâmia se desenvolveu entre os rios Tigre e Eufrates."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual evento NÃO aconteceu em 1945?",
+        answers: ["Fim da Segunda Guerra Mundial", "Criação da Constituição brasileira de 1946", "Queda de Constantinopla", "Rendição japonesa"], correct: 2,
+        explanation: "A queda de Constantinopla aconteceu em 1453. Os outros fatos estão ligados ao ano de 1945."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual afirmação sobre a Primeira Guerra Mundial é falsa?",
+        answers: ["O conflito começou em 1914", "O assassinato de Francisco Ferdinando foi um estopim", "Terminou antes da Revolução Russa", "Terminou em 1918"], correct: 2,
+        explanation: "A Revolução Russa aconteceu em 1917, antes do fim da guerra em 1918."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual alternativa confunde a Guerra Fria com a Segunda Guerra Mundial?",
+        answers: ["A OTAN foi criada em 1949", "O Muro de Berlim caiu em 1989", "A União Soviética foi criada em 1922", "A Revolução Francesa iniciou a Guerra Fria"], correct: 3,
+        explanation: "A Guerra Fria começou depois da Segunda Guerra; a Revolução Francesa ocorreu no século XVIII."
+      },
+      {
+        category: "mundo", level: "facil",
+        question: "Qual destes nomes não é uma civilização antiga?",
+        answers: ["Maias", "Romanos", "Incas", "Modernismo"], correct: 3,
+        explanation: "Modernismo é um movimento artístico dos séculos XIX e XX, não uma civilização antiga."
+      },
+      {
+        category: "mundo", level: "dificil",
+        question: "Qual afirmação sobre Magno Carlos é verdadeira?",
+        answers: ["Foi coroado imperador em 800", "Foi faraó do Egito", "Pintou a Mona Lisa", "Governou Roma em 1492"], correct: 0,
+        explanation: "Carlos Magno foi coroado imperador no Natal de 800."
+      }
+    ];
+
+    // Banco expandido gerado a partir de fatos históricos curados.
+    // As cinco variantes de cada fato ampliam a variedade sem repetir a mesma formulação.
+    const extraFacts = [
+      { c:"brasil", l:"facil", year:"1500", event:"Chegada da esquadra portuguesa ao território que viria a ser chamado Brasil", clue:"chegada portuguesa à costa brasileira", wrong:["1492","1600","1822"], century:"século XVI" },
+      { c:"brasil", l:"facil", year:"1532", event:"Fundação de São Vicente", clue:"primeiro núcleo permanente português no Brasil", wrong:["1500","1549","1822"], century:"século XVI" },
+      { c:"brasil", l:"facil", year:"1549", event:"Fundação de Salvador", clue:"nova capital administrativa no governo-geral", wrong:["1500","1532","1763"], century:"século XVI" },
+      { c:"brasil", l:"facil", year:"1763", event:"Transferência da capital colonial para o Rio de Janeiro", clue:"mudança da capital portuguesa na América", wrong:["1549","1808","1822"], century:"século XVIII" },
+      { c:"brasil", l:"facil", year:"1808", event:"Chegada da corte portuguesa ao Rio de Janeiro", clue:"mudança da sede da monarquia para a América", wrong:["1789","1822","1889"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1822", event:"Proclamação da Independência do Brasil", clue:"Rompeu-se o vínculo político imperial com Portugal", wrong:["1808","1889","1930"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1824", event:"Outorga da primeira Constituição brasileira", clue:"constituição outorgada durante o Primeiro Reinado", wrong:["1822","1831","1889"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1831", event:"Abdicação de Dom Pedro I", clue:"fim do Primeiro Reinado", wrong:["1822","1835","1840"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1888", event:"Assinatura da Lei Áurea", clue:"extinção legal da escravidão no Brasil", wrong:["1824","1871","1889"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1889", event:"Proclamação da República", clue:"fim da monarquia brasileira", wrong:["1822","1888","1930"], century:"século XIX" },
+      { c:"brasil", l:"facil", year:"1930", event:"Movimento político que levou Getúlio Vargas ao poder", clue:"fim da chamada República Velha", wrong:["1889","1922","1945"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1945", event:"Fim do Estado Novo", clue:"derrubada do regime autoritário iniciado em 1937", wrong:["1930","1937","1964"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1960", event:"Inauguração de Brasília", clue:"mudança da capital federal para o interior", wrong:["1950","1964","1985"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1964", event:"Golpe militar e início da Ditadura Militar", clue:"deposição de João Goulart", wrong:["1945","1960","1985"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1985", event:"Nova República e eleição de Tancredo Neves", clue:"transição para o governo civil após a ditadura", wrong:["1964","1988","2002"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1988", event:"Promulgação da Constituição cidadã", clue:"nova carta constitucional após o regime militar", wrong:["1964","1985","1994"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"1994", event:"Lançamento do Plano Real", clue:"mudança da moeda e controle da hiperinflação", wrong:["1988","2002","2010"], century:"século XX" },
+      { c:"brasil", l:"facil", year:"2002", event:"Eleição de Luiz Inácio Lula da Silva", clue:"primeira vitória presidencial do Partido dos Trabalhadores", wrong:["1985","1994","2016"], century:"século XXI" },
+      { c:"brasil", l:"facil", year:"2016", event:"Impeachment de Dilma Rousseff", clue:"destituição da presidente pela via constitucional", wrong:["2010","2018","2022"], century:"século XXI" },
+      { c:"brasil", l:"medio", year:"1534", event:"Criação das Capitanias Hereditárias", clue:"divisão administrativa cedida a particulares", wrong:["1500","1549","1570"], century:"século XVI" },
+      { c:"brasil", l:"medio", year:"1548", event:"Criação do Governo-Geral", clue:"centralização administrativa da colônia", wrong:["1534","1822","1889"], century:"século XVI" },
+      { c:"brasil", l:"medio", year:"1565", event:"Fundação da cidade do Rio de Janeiro", clue:"ocupação militar da baía de Guanabara", wrong:["1532","1549","1763"], century:"século XVI" },
+      { c:"brasil", l:"medio", year:"1580", event:"União Ibérica", clue:"domínio espanhol sobre Portugal e suas áreas coloniais", wrong:["1494","1640","1822"], century:"século XVI" },
+      { c:"brasil", l:"medio", year:"1640", event:"Restauração da independência portuguesa", clue:"fim da União Ibérica", wrong:["1580","1654","1695"], century:"século XVII" },
+      { c:"brasil", l:"medio", year:"1695", event:"Morte de Zumbi dos Palmares", clue:"fim da resistência do maior núcleo quilombola", wrong:["1580","1640","1789"], century:"século XVII" },
+      { c:"brasil", l:"medio", year:"1789", event:"Inconfidência Mineira", clue:"conspiração contra impostos da Coroa em Minas Gerais", wrong:["1763","1808","1822"], century:"século XVIII" },
+      { c:"brasil", l:"medio", year:"1798", event:"Conjuração Baiana", clue:"movimento rebelde com forte participação popular em Salvador", wrong:["1789","1808","1822"], century:"século XVIII" },
+      { c:"brasil", l:"medio", year:"1815", event:"Elevação do Brasil a Reino Unido a Portugal e Algarves", clue:"mudança no estatuto político da colônia", wrong:["1808","1822","1831"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1817", event:"Revolução Pernambucana", clue:"revolta republicana no Nordeste durante o Reino Unido", wrong:["1789","1824","1835"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1823", event:"Dissolução da Assembleia Constituinte", clue:"fechamento da representação que elaborava a primeira constituição", wrong:["1822","1824","1831"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1835", event:"Início da Cabanagem no Pará", clue:"grande revolta popular no período regencial", wrong:["1824","1848","1871"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1848", event:"Revolução Praieira em Pernambuco", clue:"última grande revolta do período regencial", wrong:["1835","1850","1871"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1850", event:"Promulgação da Lei de Terras", clue:"compra como forma principal de acesso à propriedade rural", wrong:["1824","1831","1888"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1871", event:"Promulgação da Lei do Ventre Livre", clue:"liberdade dos filhos de pessoas escravizadas nascidos posteriormente", wrong:["1850","1885","1888"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1885", event:"Promulgação da Lei dos Sexagenários", clue:"liberdade dos escravizados com mais de sessenta anos", wrong:["1871","1888","1889"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1893", event:"Revolta da Armada", clue:"conflito naval contra o governo republicano", wrong:["1889","1894","1897"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1897", event:"Fim da Guerra de Canudos", clue:"destruição da comunidade liderada por Antônio Conselheiro", wrong:["1889","1893","1912"], century:"século XIX" },
+      { c:"brasil", l:"medio", year:"1922", event:"Semana de Arte Moderna", clue:"marco da renovação artística no Brasil", wrong:["1930","1945","1964"], century:"século XX" },
+      { c:"brasil", l:"medio", year:"1932", event:"Revolução Constitucionalista", clue:"levante paulista pelo restabelecimento de uma constituição", wrong:["1930","1937","1945"], century:"século XX" },
+      { c:"brasil", l:"medio", year:"1937", event:"Início do Estado Novo", clue:"golpe autoritário de Getúlio Vargas", wrong:["1930","1932","1945"], century:"século XX" },
+      { c:"brasil", l:"medio", year:"1946", event:"Promulgação da Constituição brasileira", clue:"nova constituição após o Estado Novo", wrong:["1937","1945","1967"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1536", event:"Guerra contra os tamoios no litoral", clue:"conflito colonizador envolvendo alianças indígenas", wrong:["1532","1570","1624"], century:"século XVI" },
+      { c:"brasil", l:"dificil", year:"1616", event:"Fundação de Belém", clue:"ocupação portuguesa da Amazônia oriental", wrong:["1500","1615","1763"], century:"século XVII" },
+      { c:"brasil", l:"dificil", year:"1624", event:"Primeira invasão holandesa na Bahia", clue:"ocupação temporária de Salvador pelos neerlandeses", wrong:["1580","1630","1654"], century:"século XVII" },
+      { c:"brasil", l:"dificil", year:"1630", event:"Invasão holandesa em Pernambuco", clue:"ocupação da região açucareira no Nordeste", wrong:["1624","1654","1680"], century:"século XVII" },
+      { c:"brasil", l:"dificil", year:"1654", event:"Expulsão definitiva dos holandeses", clue:"consolidação da resistência luso-brasileira", wrong:["1630","1640","1695"], century:"século XVII" },
+      { c:"brasil", l:"dificil", year:"1720", event:"Revolta de Filipe dos Santos", clue:"resistência à cobrança de impostos sobre ouro em Minas Gerais", wrong:["1789","1808","1822"], century:"século XVIII" },
+      { c:"brasil", l:"dificil", year:"1808", event:"Abertura dos portos às nações amigas", clue:"fim do exclusivo comercial colonial", wrong:["1763","1815","1822"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1825", event:"Reconhecimento da independência pelo Império Português", clue:"desvinculação formal aceita por Portugal", wrong:["1822","1831","1889"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1851", event:"Eleições do cativeiro", clue:"fraude eleitoral antes da Lei dos Círculos", wrong:["1850","1871","1889"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1864", event:"Início da Guerra do Paraguai", clue:"conflito envolvendo Brasil, Argentina e Uruguai", wrong:["1870","1889","1897"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1870", event:"Fim da Guerra do Paraguai", clue:"derrota do Paraguai após seis anos de conflito", wrong:["1864","1871","1889"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1891", event:"Primeira Constituição da República", clue:"instituição das regras do início da república", wrong:["1889","1934","1946"], century:"século XIX" },
+      { c:"brasil", l:"dificil", year:"1910", event:"Revolta da Chibata", clue:"protesto de marinheiros contra castigos físicos", wrong:["1908","1922","1930"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1934", event:"Promulgação da segunda Constituição republicana", clue:"nova carta após o governo provisório", wrong:["1930","1937","1946"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1967", event:"Promulgação da Constituição de 1967", clue:"constituição editada durante o regime militar", wrong:["1946","1964","1988"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1968", event:"Ato Institucional número 5", clue:"medida que ampliou os poderes da ditadura", wrong:["1964","1967","1979"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1979", event:"Lei da Anistia", clue:"permissão de retorno e renúncia a punições políticas", wrong:["1968","1985","1988"], century:"século XX" },
+      { c:"brasil", l:"dificil", year:"1989", event:"Primeira eleição presidencial direta pós-ditadura", clue:"retorno das eleições diretas para presidente", wrong:["1985","1988","1994"], century:"século XX" },
+
+      { c:"mundo", l:"facil", year:"-3000", event:"Desenvolvimento da civilização egípcia no vale do Nilo", clue:"estado antigo formado às margens de um grande rio africano", wrong:["-1200","476","1492"], century:"3º milênio a.C." },
+      { c:"mundo", l:"facil", year:"776 a.C.", event:"Primeiros Jogos Olímpicos registrados em Olímpia", clue:"competição esportiva entre cidades gregas", wrong:["-3000","-500","476"], century:"século VIII a.C." },
+      { c:"mundo", l:"facil", year:"-500", event:"Atenas desenvolve instituições democráticas", clue:"participação política restrita na cidade-estado grega", wrong:["-3000","-44","476"], century:"século V a.C." },
+      { c:"mundo", l:"facil", year:"-44", event:"Assassinato de Júlio César", clue:"fim da vida do líder romano após 15 de março", wrong:["-500","-27","476"], century:"século I a.C." },
+      { c:"mundo", l:"facil", year:"-27", event:"Início do Principado romano com Augusto", clue:"transformação do governo romano após a república", wrong:["-44","70","476"], century:"século I a.C." },
+      { c:"mundo", l:"facil", year:"70", event:"Destruição do Segundo Templo de Jerusalém", clue:"cerco romano durante a primeira guerra judaica", wrong:["-27","476","800"], century:"século I" },
+      { c:"mundo", l:"facil", year:"476", event:"Fim do Império Romano do Ocidente", clue:"deposição de Rômulo Augusto", wrong:["70","800","1453"], century:"século V" },
+      { c:"mundo", l:"facil", year:"800", event:"Coroação de Carlos Magno", clue:"fundação simbólica do Império Carolíngio", wrong:["476","1066","1453"], century:"século IX" },
+      { c:"mundo", l:"facil", year:"1066", event:"Conquista normanda da Inglaterra", clue:"vitória de Guilherme em Hastings", wrong:["800","1215","1453"], century:"século XI" },
+      { c:"mundo", l:"facil", year:"1215", event:"Assinatura da Magna Carta", clue:"limitação do poder real na Inglaterra", wrong:["1066","1453","1492"], century:"século XIII" },
+      { c:"mundo", l:"facil", year:"1453", event:"Queda de Constantinopla", clue:"tomada da capital bizantina pelos otomanos", wrong:["1215","1492","1789"], century:"século XV" },
+      { c:"mundo", l:"facil", year:"1492", event:"Chegada de Cristóvão Colombo às Américas", clue:"expedição espanhola cruzou o Atlântico", wrong:["1453","1500","1789"], century:"século XV" },
+      { c:"mundo", l:"facil", year:"1789", event:"Início da Revolução Francesa", clue:"tomada da Bastilha e crise do Antigo Regime", wrong:["1492","1815","1914"], century:"século XVIII" },
+      { c:"mundo", l:"facil", year:"1815", event:"Derrota de Napoleão em Waterloo", clue:"fim do período das guerras napoleônicas", wrong:["1789","1914","1945"], century:"século XIX" },
+      { c:"mundo", l:"facil", year:"1914", event:"Início da Primeira Guerra Mundial", clue:"conflito iniciou-se após a crise balcânica", wrong:["1789","1815","1939"], century:"século XX" },
+      { c:"mundo", l:"facil", year:"1917", event:"Revolução Russa", clue:"derrubada do czarismo e ascensão bolchevique", wrong:["1914","1939","1945"], century:"século XX" },
+      { c:"mundo", l:"facil", year:"1939", event:"Início da Segunda Guerra Mundial", clue:"invasão alemã da Polônia", wrong:["1914","1917","1945"], century:"século XX" },
+      { c:"mundo", l:"facil", year:"1945", event:"Fim da Segunda Guerra Mundial", clue:"rendição alemã e japonesa", wrong:["1914","1939","1969"], century:"século XX" },
+      { c:"mundo", l:"facil", year:"1969", event:"Primeiro pouso humano na Lua", clue:"missão Apollo 11", wrong:["1945","1989","2001"], century:"século XX" },
+      { c:"mundo", l:"facil", year:"1989", event:"Queda do Muro de Berlim", clue:"fim simbólico da divisão da Alemanha", wrong:["1945","1969","2001"], century:"século XX" },
+      { c:"mundo", l:"medio", year:"-3500", event:"Desenvolvimento da escrita cuneiforme na Mesopotâmia", clue:"inscrições em tábuas de argila", wrong:["-3000","-500","476"], century:"4º milênio a.C." },
+      { c:"mundo", l:"medio", year:"-332", event:"Conquista do Egito por Alexandre", clue:"expansão macedônica no Oriente", wrong:["-500","-44","476"], century:"século IV a.C." },
+      { c:"mundo", l:"medio", year:"-221", event:"Unificação da China pela dinastia Qin", clue:"centralização territorial chinesa", wrong:["-332","-27","800"], century:"século III a.C." },
+      { c:"mundo", l:"medio", year:"-202", event:"Ascensão da dinastia Han", clue:"estabelecimento de um longo imperador na China", wrong:["-221","-27","220"], century:"século III a.C." },
+      { c:"mundo", l:"medio", year:"220", event:"Divisão da China após a queda da dinastia Han", clue:"início do período dos Três Reinos", wrong:["-202","476","618"], century:"século III" },
+      { c:"mundo", l:"medio", year:"618", event:"Início da dinastia Tang na China", clue:"expansão cultural e comercial chinesa", wrong:["220","800","960"], century:"século VII" },
+      { c:"mundo", l:"medio", year:"711", event:"Expansão islâmica para a Península Ibérica", clue:"presença árabe-musulmana iniciada no oeste europeu", wrong:["618","800","1095"], century:"século VIII" },
+      { c:"mundo", l:"medio", year:"1095", event:"Convocação da Primeira Cruzada", clue:"pedido do papa Urbano II", wrong:["800","1215","1453"], century:"século XI" },
+      { c:"mundo", l:"medio", year:"1291", event:"Expulsão dos cruzados do Levante", clue:"queda da fortaleza de Acre", wrong:["1095","1453","1492"], century:"século XIII" },
+      { c:"mundo", l:"medio", year:"1347", event:"Chegada da peste negra à Europa", clue:"epidemia devastadora associada ao comércio", wrong:["1215","1453","1492"], century:"século XIV" },
+      { c:"mundo", l:"medio", year:"1439", event:"Aperfeiçoamento da imprensa na Europa por Gutenberg", clue:"produção de textos com tipos móveis", wrong:["1347","1453","1492"], century:"século XV" },
+      { c:"mundo", l:"medio", year:"1517", event:"Publicação das teses de Martinho Lutero", clue:"início da Reforma Protestante", wrong:["1492","1648","1789"], century:"século XVI" },
+      { c:"mundo", l:"medio", year:"1588", event:"Derrota da Armada Espanhola", clue:"fracasso naval contra a Inglaterra", wrong:["1492","1648","1715"], century:"século XVI" },
+      { c:"mundo", l:"medio", year:"1648", event:"Tratados de Vestfália", clue:"fim da Guerra dos Trinta Anos", wrong:["1517","1789","1815"], century:"século XVII" },
+      { c:"mundo", l:"medio", year:"1688", event:"Revolução Gloriosa na Inglaterra", clue:"limitação parlamentar dos poderes reais", wrong:["1648","1776","1789"], century:"século XVII" },
+      { c:"mundo", l:"medio", year:"1776", event:"Declaração de Independência dos Estados Unidos", clue:"separação das Treze Colônias da Inglaterra", wrong:["1688","1789","1815"], century:"século XVIII" },
+      { c:"mundo", l:"medio", year:"1804", event:"Coroação de Napoleão Bonaparte", clue:"transformação do consulado em Império francês", wrong:["1789","1815","1848"], century:"século XIX" },
+      { c:"mundo", l:"medio", year:"1830", event:"Revoluções liberais na Europa", clue:"movimentos políticos em França e Bélgica", wrong:["1804","1848","1871"], century:"século XIX" },
+      { c:"mundo", l:"medio", year:"1848", event:"Primavera dos Povos", clue:"onda revolucionária pela Europa", wrong:["1830","1871","1914"], century:"século XIX" },
+      { c:"mundo", l:"medio", year:"1861", event:"Início da Guerra de Secessão dos Estados Unidos", clue:"conflito entre União e Estados Confederados", wrong:["1848","1871","1914"], century:"século XIX" },
+      { c:"mundo", l:"medio", year:"1868", event:"Restauração Meiji no Japão", clue:"modernização e abertura política japonesa", wrong:["1861","1871","1912"], century:"século XIX" },
+      { c:"mundo", l:"medio", year:"1871", event:"Unificação da Alemanha", clue:"Proclamação do Império Alemão em Versalhes", wrong:["1848","1861","1918"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"-539", event:"Conquista da Babilônia por Ciro II", clue:"expansão do Império Persa aquemênida", wrong:["-221","-44","476"], century:"século VI a.C." },
+      { c:"mundo", l:"dificil", year:"-146", event:"Destruição de Cartago pelos romanos", clue:"fim da Terceira Guerra Púnica", wrong:["-221","-44","476"], century:"século II a.C." },
+      { c:"mundo", l:"dificil", year:"312", event:"Conversão de Constantino ao cristianismo", clue:"vitória na Ponte Mílvia ligada à visão de uma cruz", wrong:["476","800","1054"], century:"século IV" },
+      { c:"mundo", l:"dificil", year:"395", event:"Divisão definitiva do Império Romano", clue:"separação entre a parte oriental e ocidental", wrong:["312","476","800"], century:"século IV" },
+      { c:"mundo", l:"dificil", year:"1054", event:"Grande Cisma entre Igrejas cristãs", clue:"separação de Roma e Constantinopla", wrong:["800","1095","1453"], century:"século XI" },
+      { c:"mundo", l:"dificil", year:"1206", event:"Gengis Khan é eleito líder mongol", clue:"unificação das tribos da estepe", wrong:["1095","1291","1368"], century:"século XIII" },
+      { c:"mundo", l:"dificil", year:"1368", event:"Fundação da dinastia Ming", clue:"expulsão dos mongóis da China", wrong:["1206","1453","1644"], century:"século XIV" },
+      { c:"mundo", l:"dificil", year:"1410", event:"Batalha de Grunwald", clue:"derrota dos cavaleiros teutônicos pela aliança polaco-lituana", wrong:["1368","1453","1492"], century:"século XV" },
+      { c:"mundo", l:"dificil", year:"1498", event:"Chegada de Vasco da Gama a Calicute", clue:"rota marítima portuguesa ao mercado indiano", wrong:["1453","1500","1571"], century:"século XV" },
+      { c:"mundo", l:"dificil", year:"1571", event:"Batalha de Lepanto", clue:"derrota da frota otomana pela Liga Santa", wrong:["1498","1648","1683"], century:"século XVI" },
+      { c:"mundo", l:"dificil", year:"1618", event:"Início da Guerra dos Trinta Anos", clue:"conflito europeu iniciado na Boêmia", wrong:["1648","1688","1789"], century:"século XVII" },
+      { c:"mundo", l:"dificil", year:"1683", event:"Cerco otomano de Viena", clue:"última grande ofensiva otomana na Europa central", wrong:["1571","1648","1715"], century:"século XVII" },
+      { c:"mundo", l:"dificil", year:"1715", event:"Morte de Luís XIV da França", clue:"fim do longo reinado do Rei Sol", wrong:["1683","1776","1789"], century:"século XVIII" },
+      { c:"mundo", l:"dificil", year:"1814", event:"Primeiro exílio de Napoleão para Elba", clue:"queda temporária do imperador francês", wrong:["1804","1815","1830"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"1863", event:"Emancipação dos escravizados nos Estados Unidos", clue:"Proclamação da Emancipação por Lincoln", wrong:["1861","1865","1877"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"1865", event:"Fim da Guerra de Secessão", clue:"rendição da Confederação após a vitória da União", wrong:["1861","1863","1877"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"1884", event:"Início da Conferência de Berlim", clue:"organização das reivindicações europeias na África", wrong:["1871","1885","1914"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"1898", event:"Guerra Hispano-Americana", clue:"expansão dos Estados Unidos sobre Cuba e territórios espanhóis", wrong:["1865","1914","1945"], century:"século XIX" },
+      { c:"mundo", l:"dificil", year:"1905", event:"Derrota russa na guerra contra o Japão", clue:"ascensão japonesa como potência imperial", wrong:["1917","1939","1945"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1929", event:"Quebra da Bolsa de Nova York", clue:"início da Grande Depressão", wrong:["1914","1939","1945"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1947", event:"Independência da Índia e do Paquistão", clue:"fim da divisão colonial britânica no sul da Ásia", wrong:["1945","1949","1969"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1949", event:"Criação da OTAN", clue:"aliança militar liderada por Estados Unidos e Europa", wrong:["1945","1955","1989"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1955", event:"Conferência de Bandung", clue:"reunião de países afro-asiáticos por independência e não alinhamento", wrong:["1949","1961","1991"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1961", event:"Construção do Muro de Berlim", clue:"divisão física da cidade dividida pela Guerra Fria", wrong:["1949","1955","1989"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1973", event:"Crise do petróleo e embargo da OAPEC", clue:"impacto econômico da Guerra do Yom Kippur", wrong:["1969","1989","2001"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"1991", event:"Dissolução da União Soviética", clue:"fim do Estado federativo soviético", wrong:["1989","1991","2001"], century:"século XX" },
+      { c:"mundo", l:"dificil", year:"2001", event:"Ataques terroristas de 11 de setembro nos Estados Unidos", clue:"derrubada das torres do World Trade Center", wrong:["1991","2003","2011"], century:"século XXI" },
+      { c:"mundo", l:"dificil", year:"2003", event:"Início da guerra liderada pelos Estados Unidos no Iraque", clue:"invasão do país após alegações sobre armas de destruição em massa", wrong:["1991","2001","2011"], century:"século XXI" },
+      { c:"mundo", l:"dificil", year:"2011", event:"Início da Primavera Árabe na região", clue:"onda de protestos contra governos autoritários", wrong:["2001","2003","2020"], century:"século XXI" },
+      { c:"mundo", l:"dificil", year:"2020", event:"Início da pandemia de COVID-19", clue:"propagação mundial de uma doença causada pelo SARS-CoV-2", wrong:["2011","2016","2022"], century:"século XXI" }
+    ];
+
+    const expandedFacts = extraFacts.slice(0, 87);
+    const extraQuestions = expandedFacts.flatMap((fact, factIndex) => {
+      const wrongYears = fact.wrong.map(String);
+      const centuryOptions = ["século XX", "século XIX", "século XVIII", "século XXI", "século XVII", "século XVI"];
+      return [
+        {
+          category: fact.c, level: fact.l,
+          question: `Em que ano ocorreu "${fact.event}"?`,
+          answers: shuffle([String(fact.year), ...wrongYears]).slice(0, 4),
+          correct: -1,
+          explanation: `${fact.event} ocorreu em ${fact.year}. ${fact.clue.charAt(0).toUpperCase() + fact.clue.slice(1)}.`
+        },
+        {
+          category: fact.c, level: fact.l,
+          question: `Qual acontecimento está associado a ${fact.clue}?`,
+          answers: [],
+          correct: 0,
+          explanation: `${fact.event} ocorreu em ${fact.year}.`
+        },
+        {
+          category: fact.c, level: fact.l,
+          question: `Qual alternativa completa corretamente o fato de ${fact.year}: "${fact.clue}"?`,
+          answers: [],
+          correct: 0,
+          explanation: `${fact.event}: esse foi o acontecimento relacionado ao fato citado.`
+        },
+        {
+          category: fact.c, level: fact.l,
+          question: `A qual período histórico pertence o acontecimento "${fact.event}"?`,
+          answers: [],
+          correct: 0,
+          explanation: `${fact.event} pertence ao ${fact.century}.`
+        },
+        {
+          category: fact.c, level: fact.l,
+          question: `Qual afirmativa apresenta corretamente um acontecimento histórico relacionado a ${fact.clue}?`,
+          answers: [],
+          correct: 0,
+          explanation: `${fact.event}, ocorrido em ${fact.year}, corresponde ao fato descrito.`
+        }
+      ].map((item, variant) => {
+        if (variant === 0) {
+          const options = shuffle([String(fact.year), ...wrongYears]).slice(0, 4);
+          item.answers = options;
+          item.correct = options.indexOf(String(fact.year));
+        } else if (variant === 3) {
+          const options = shuffle([...new Set([fact.century, ...centuryOptions])]).slice(0, 4);
+          item.answers = options;
+          item.correct = options.indexOf(fact.century);
+        } else {
+          const related = [fact.event];
+          const pool = extraFacts
+            .filter(other => other.c === fact.c)
+            .map(other => other.event)
+            .filter(event => event !== fact.event);
+          const distractors = shuffle(pool).slice(0, 3);
+          const options = shuffle([...related, ...distractors]);
+          item.answers = options;
+          item.correct = options.indexOf(fact.event);
+        }
+        return item;
+      });
+    }).slice(0, 434);
+
+    questions.push(...extraQuestions);
+
+    const homeScreen = document.getElementById("homeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const categorySelect = document.getElementById("categorySelect");
+    const levelSelect = document.getElementById("levelSelect");
+    const amountSelect = document.getElementById("amountSelect");
+    const orderSelect = document.getElementById("orderSelect");
+    const startButton = document.getElementById("startButton");
+    const answersContainer = document.getElementById("answersContainer");
+    const questionText = document.getElementById("questionText");
+    const questionMeta = document.getElementById("questionMeta");
+    const categoryPill = document.getElementById("categoryPill");
+    const counterPill = document.getElementById("counterPill");
+    const progressFill = document.getElementById("progressFill");
+    const progressTrack = document.getElementById("progressTrack");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackText = document.getElementById("feedbackText");
+    const nextButton = document.getElementById("nextButton");
+    const liveScore = document.getElementById("liveScore");
+    const timerPill = document.getElementById("timerPill");
+    const streakPill = document.getElementById("streakPill");
+    const playerNameInput = document.getElementById("playerNameInput");
+    const rankingList = document.getElementById("rankingList");
+    const rankingStatus = document.getElementById("rankingStatus");
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let streak = 0;
+    let secondsLeft = 20;
+    let timerId = null;
+    let lastSubmittedScore = null;
+
+    const levelNames = { facil: "FÁCIL", medio: "INTERMEDIÁRIO", dificil: "DESAFIO" };
+    const categoryNames = { brasil: "HISTÓRIA DO BRASIL", mundo: "HISTÓRIA DO MUNDO", mix: "BRASIL E MUNDO" };
+
+    function shuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const category = categorySelect.value;
+      const level = levelSelect.value;
+      const amount = Number(amountSelect.value);
+      document.getElementById("questionCountFeature").textContent = String(questions.length);
+
+      let pool = questions.filter(item => {
+        const categoryMatch = category === "mix" || item.category === category;
+        const levelMatch = level === "todos" || item.level === level;
+        return categoryMatch && levelMatch;
+      });
+
+      if (pool.length === 0) {
+        alert("Não há perguntas para essa combinação. Escolha outro tema ou nível.");
+        return;
+      }
+
+      let recentQuestions = [];
+      try {
+        recentQuestions = JSON.parse(localStorage.getItem("historiaEmJogoRecent") || "[]");
+      } catch (error) {
+        recentQuestions = [];
+      }
+
+      pool = orderSelect.value === "aleatoria" ? shuffle(pool) : [...pool];
+      if (orderSelect.value === "aleatoria" && pool.length > amount) {
+        const freshPool = pool.filter(item => !recentQuestions.includes(item.question));
+        if (freshPool.length >= amount) pool = freshPool;
+      }
+      pool = shuffle(pool);
+      currentQuestions = pool.slice(0, Math.min(amount, pool.length));
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      liveScore.textContent = score;
+      streakPill.textContent = "🔥 0";
+
+      homeScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timerId);
+      answered = false;
+      const item = currentQuestions[currentIndex];
+      try {
+        const recentQuestions = JSON.parse(localStorage.getItem("historiaEmJogoRecent") || "[]");
+        const updatedRecent = [item.question, ...recentQuestions.filter(question => question !== item.question)].slice(0, 24);
+        localStorage.setItem("historiaEmJogoRecent", JSON.stringify(updatedRecent));
+      } catch (error) {
+        // Histórico opcional de variedade.
+      }
+      const total = currentQuestions.length;
+      const progress = (currentIndex / total) * 100;
+
+      categoryPill.textContent = categoryNames[categorySelect.value];
+      counterPill.textContent = `Pergunta ${currentIndex + 1} de ${total}`;
+      questionMeta.textContent = `NÍVEL ${levelNames[item.level]}`;
+      questionText.textContent = item.question;
+      progressFill.style.width = `${progress}%`;
+      progressTrack.setAttribute("aria-valuenow", String(Math.round(progress)));
+      feedbackBox.classList.remove("show");
+      feedbackTitle.textContent = "";
+      feedbackText.textContent = "";
+      nextButton.disabled = true;
+      nextButton.textContent = currentIndex === total - 1 ? "Ver resultado →" : "Próxima pergunta →";
+      answersContainer.innerHTML = "";
+
+      const options = item.answers.map((label, originalIndex) => ({ label, originalIndex }));
+      const displayedOptions = shuffle(options);
+
+      displayedOptions.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-text"></span>`;
+        button.querySelector(".answer-text").textContent = option.label;
+        button.addEventListener("click", () => chooseAnswer(option.originalIndex, button));
+        answersContainer.appendChild(button);
+      });
+
+      secondsLeft = 20;
+      timerPill.textContent = `${secondsLeft}s`;
+      timerPill.classList.remove("warning");
+      timerId = setInterval(() => {
+        secondsLeft--;
+        timerPill.textContent = `${secondsLeft}s`;
+        timerPill.classList.toggle("warning", secondsLeft <= 5);
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          chooseAnswer(-1, null);
+        }
+      }, 1000);
+    }
+
+    function chooseAnswer(selectedIndex, selectedButton) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      const item = currentQuestions[currentIndex];
+      const isCorrect = selectedIndex === item.correct;
+      if (isCorrect) {
+        score++;
+        streak++;
+      } else {
+        streak = 0;
+      }
+      liveScore.textContent = score;
+      streakPill.textContent = `🔥 ${streak}`;
+
+      const buttons = [...answersContainer.querySelectorAll(".answer")];
+      buttons.forEach(button => {
+        button.disabled = true;
+        const label = button.querySelector(".answer-text").textContent;
+        const originalIndex = item.answers.indexOf(label);
+        if (originalIndex === item.correct) button.classList.add("correct");
+      });
+      if (!isCorrect && selectedButton) selectedButton.classList.add("wrong");
+
+      feedbackTitle.className = `feedback-title ${isCorrect ? "good" : "bad"}`;
+      feedbackTitle.textContent = isCorrect
+        ? `✓ Muito bem! Você acertou.${streak >= 3 ? " Sequência incrível!" : ""}`
+        : (selectedIndex === -1 ? "⌛ Tempo esgotado!" : "✕ Não foi dessa vez!");
+      feedbackText.textContent = item.explanation;
+      feedbackBox.classList.add("show");
+      nextButton.disabled = false;
+      nextButton.focus();
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const total = currentQuestions.length;
+      const wrong = total - score;
+      const percentage = Math.round((score / total) * 100);
+
+      document.getElementById("finalScore").textContent = `${percentage}%`;
+      document.getElementById("correctCount").textContent = score;
+      document.getElementById("wrongCount").textContent = wrong;
+      document.getElementById("totalCount").textContent = total;
+
+      let title = "Boa jornada!";
+      let message = "Você terminou o quiz. Continue explorando a História: cada descoberta abre uma nova porta.";
+      if (percentage === 100) {
+        title = "Historiador de primeira!";
+        message = "Você acertou todas as perguntas. Seu conhecimento está afiado!";
+      } else if (percentage >= 70) {
+        title = "Excelente trabalho!";
+        message = "Você conhece bastante História. Continue aprendendo e descobrindo novos detalhes.";
+      } else if (percentage >= 40) {
+        title = "Você está no caminho!";
+        message = "Você já aprendeu bastante coisa. Leia as explicações e tente mais uma rodada.";
+      }
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultMessage").textContent = message;
+
+      try {
+        const best = Number(localStorage.getItem("historiaEmJogoBest") || 0);
+        if (percentage > best) localStorage.setItem("historiaEmJogoBest", String(percentage));
+        const savedBest = percentage > best ? percentage : best;
+        document.getElementById("resultMessage").textContent =
+          `${message} Melhor pontuação: ${savedBest}%.`;
+        localStorage.setItem("historiaEmJogoName", playerNameInput.value.trim());
+      } catch (error) {
+        // O quiz continua funcionando mesmo se o navegador bloquear o armazenamento local.
+      }
+      submitScore(percentage);
+      loadRanking();
+    }
+
+    function goHome() {
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+      loadRanking();
+    }
+
+    function getPlayerName() {
+      const typedName = playerNameInput.value.trim();
+      return typedName || "Jogador";
+    }
+
+    async function submitScore(percentage) {
+      const name = getPlayerName();
+      lastSubmittedScore = { name, percentage };
+      try {
+        await fetch("/api/scores", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            percentage,
+            correct: score,
+            total: currentQuestions.length
+          })
+        });
+        await loadRanking();
+      } catch (error) {
+        rankingStatus.textContent = "Ranking indisponível";
+      }
+    }
+
+    async function loadRanking(listId = "rankingList", statusId = "rankingStatus") {
+      const list = document.getElementById(listId);
+      const status = document.getElementById(statusId);
+      if (!list || !status) return;
+      status.textContent = "Atualizando...";
+      try {
+        const response = await fetch("/api/ranking");
+        if (!response.ok) throw new Error("Falha ao carregar ranking");
+        const ranking = await response.json();
+        list.innerHTML = "";
+        if (!ranking.length) {
+          list.innerHTML = '<div class="rank-empty">Seja o primeiro no ranking!</div>';
+        } else {
+          ranking.slice(0, 10).forEach((entry, index) => {
+            const isCurrent = lastSubmittedScore &&
+              entry.name === lastSubmittedScore.name &&
+              entry.percentage === lastSubmittedScore.percentage;
+            const row = document.createElement("div");
+            row.className = `rank-row${isCurrent ? " current" : ""}`;
+            row.innerHTML = '<span class="rank-position"></span><span class="rank-name"></span><span class="rank-score"></span>';
+            row.querySelector(".rank-position").textContent = `${index + 1}º`;
+            row.querySelector(".rank-name").textContent = entry.name;
+            row.querySelector(".rank-score").textContent = `${entry.percentage}%`;
+            list.appendChild(row);
+          });
+        }
+        status.textContent = `${ranking.length} jogador${ranking.length === 1 ? "" : "es"}`;
+      } catch (error) {
+        list.innerHTML = '<div class="rank-empty">Não foi possível conectar ao ranking geral.</div>';
+        status.textContent = "Offline";
+      }
+    }
+
+    startButton.addEventListener("click", startQuiz);
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        showQuestion();
+      } else {
+        progressFill.style.width = "100%";
+        progressTrack.setAttribute("aria-valuenow", "100");
+        showResults();
+      }
+    });
+    document.getElementById("againButton").addEventListener("click", startQuiz);
+    document.getElementById("homeButton").addEventListener("click", goHome);
+    document.getElementById("rankingButton").addEventListener("click", () => {
+      goHome();
+      document.getElementById("homeRanking")?.remove();
+      document.getElementById("homeScreen").insertAdjacentHTML("beforeend",
+        '<div class="ranking" id="homeRanking"><div class="ranking-head"><strong>🏆 Ranking geral</strong><span class="ranking-status" id="homeRankingStatus">Carregando...</span></div><div class="ranking-list" id="homeRankingList"></div></div>');
+      loadRanking("homeRankingList", "homeRankingStatus");
+      document.getElementById("homeRanking").scrollIntoView({ behavior: "smooth" });
+    });
+    try {
+      playerNameInput.value = localStorage.getItem("historiaEmJogoName") || "";
+    } catch (error) {
+      // Nome opcional: o jogo continua funcionando sem armazenamento local.
+    }
+    loadRanking();
+
+    document.addEventListener("keydown", event => {
+      if (!quizScreen.classList.contains("hidden") && !answered) {
+        const optionIndex = ["1", "2", "3", "4"].indexOf(event.key);
+        if (optionIndex >= 0) {
+          const buttons = [...answersContainer.querySelectorAll(".answer")];
+          buttons[optionIndex]?.click();
+        }
+      } else if (!quizScreen.classList.contains("hidden") && answered && event.key === "Enter") {
+        nextButton.click();
+      }
+    });
+  </script>
+</body>
+</html>
